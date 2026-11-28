@@ -1,0 +1,107 @@
+{
+ "arquivo": "ELE-01__sem_cotas.png",
+ "ms": 10200,
+ "http": 200,
+ "resposta": {
+  "detectedSheetNumber": "ELE-01 · 01/04",
+  "detectedSheetTitle": "PLANTA DE ILUMINAÇÃO E FORÇA",
+  "checks": [
+   {
+    "id": "title_block",
+    "shortTitle": "Title block completeness",
+    "description": "Title block present and complete: project, sheet title, sheet number, scale, date, revision, responsible engineer.",
+    "status": "PASS",
+    "reason": "All required title block fields (project, sheet title, sheet number, scale, date, revision R00, and responsible engineer with CREA) are present and legible.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "text_overlap",
+    "shortTitle": "Text & linework collisions",
+    "description": "Text overlapping other text, dimensions or linework.",
+    "status": "PASS",
+    "reason": "No text overlaps other text, symbols, or linework on the plan, legend, or title block.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "outside_border",
+    "shortTitle": "Border & title block clearance",
+    "description": "Anything drawn outside the border or over the title block.",
+    "status": "PASS",
+    "reason": "All drawing elements, notes, and the title block are contained within the sheet border.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "scale_north",
+    "shortTitle": "Scale & north arrow",
+    "description": "Scale stated and graphic scale/north arrow where it applies.",
+    "status": "PASS",
+    "reason": "Scale 1:250 is stated under the floor plan title and 'INDICADA' in the title block.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "missing_dimensions",
+    "shortTitle": "Main element dimensions",
+    "description": "Dimensions present on main elements; no obviously missing dimensions.",
+    "status": "FAIL",
+    "reason": "The floor plan has no dimensions for grid axis spacing (1-8, A-B) or overall building dimensions.",
+    "location": "center floor plan",
+    "box": [
+     90,
+     145,
+     515,
+     645
+    ],
+    "fix": "Add overall building dimensions and grid axis spacing dimensions to the floor plan."
+   },
+   {
+    "id": "text_legibility",
+    "shortTitle": "Text legibility",
+    "description": "Text legibility (too small for the sheet size; aim for at least 2.5 mm on A1).",
+    "status": "PASS",
+    "reason": "All text in the title block, plan labels, legend, and notes is clear and legible for A3.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "legend_symbols",
+    "shortTitle": "Legend, notes & symbols",
+    "description": "Legend/notes present and matching symbols used.",
+    "status": "PASS",
+    "reason": "Legend and notes are present in the top-right and match the symbols used on the plan.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "revision_consistency",
+    "shortTitle": "Revision table consistency",
+    "description": "Revision table consistent with the revision in the title block.",
+    "status": "PASS",
+    "reason": "first issue, no revision history needed",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "nbr_6492",
+    "shortTitle": "NBR 6492 conventions",
+    "description": "Brazilian standard NBR 6492 drawing conventions (line weights, section/elevation markers, level marks).",
+    "status": "PASS",
+    "reason": "Line weights, grid axis bubbles, and drawing layout follow NBR 6492 conventions.",
+    "location": null,
+    "box": null,
+    "fix": null
+   }
+  ],
+  "elapsedMs": 9599
+ }
+}

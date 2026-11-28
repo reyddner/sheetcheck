@@ -1,0 +1,107 @@
+{
+ "arquivo": "ELE-01__fora_da_moldura.png",
+ "ms": 11467,
+ "http": 200,
+ "resposta": {
+  "detectedSheetNumber": "ELE-01",
+  "detectedSheetTitle": "PLANTA DE ILUMINAÇÃO E FORÇA",
+  "checks": [
+   {
+    "id": "title_block",
+    "shortTitle": "Title block completeness",
+    "description": "Title block present and complete: project, sheet title, sheet number, scale, date, revision, responsible engineer.",
+    "status": "PASS",
+    "reason": "Title block in bottom-right corner contains project, title, sheet number ELE-01, scale, date, revision R00, and responsible engineer with CREA.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "text_overlap",
+    "shortTitle": "Text & linework collisions",
+    "description": "Text overlapping other text, dimensions or linework.",
+    "status": "PASS",
+    "reason": "Labels, dimensions, and notes on the plan and legend do not overlap each other.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "outside_border",
+    "shortTitle": "Border & title block clearance",
+    "description": "Anything drawn outside the border or over the title block.",
+    "status": "FAIL",
+    "reason": "A boxed 'NOTA: CO...' element overlaps the right edge of the title block and extends outside the sheet border.",
+    "location": "bottom-right title block",
+    "box": [
+     838,
+     889,
+     863,
+     948
+    ],
+    "fix": "Move the 'NOTA' box inside the drawing border and clear of the title block."
+   },
+   {
+    "id": "scale_north",
+    "shortTitle": "Scale & north arrow",
+    "description": "Scale stated and graphic scale/north arrow where it applies.",
+    "status": "PASS",
+    "reason": "Scale is stated under the plan title (ESCALA 1:250) and referenced in the title block (INDICADA).",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "missing_dimensions",
+    "shortTitle": "Main element dimensions",
+    "description": "Dimensions present on main elements; no obviously missing dimensions.",
+    "status": "PASS",
+    "reason": "Overall building dimensions (40,00 x 20,00) and structural bay spacings (5,71) are clearly dimensioned.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "text_legibility",
+    "shortTitle": "Text legibility",
+    "description": "Text legibility (too small for the sheet size; aim for at least 2.5 mm on A1).",
+    "status": "PASS",
+    "reason": "All text, dimensions, legend entries, and title block fields are crisp and legible.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "legend_symbols",
+    "shortTitle": "Legend, notes & symbols",
+    "description": "Legend/notes present and matching symbols used.",
+    "status": "PASS",
+    "reason": "Legend and notes in the top-right corner match the luminaire, receptacle, cable tray, and panelboard symbols on the plan.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "revision_consistency",
+    "shortTitle": "Revision table consistency",
+    "description": "Revision table consistent with the revision in the title block.",
+    "status": "PASS",
+    "reason": "first issue, no revision history needed",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "nbr_6492",
+    "shortTitle": "NBR 6492 conventions",
+    "description": "Brazilian standard NBR 6492 drawing conventions (line weights, section/elevation markers, level marks).",
+    "status": "PASS",
+    "reason": "Grid bubbles, dimension ticks, line weights, and title block structure follow NBR 6492 conventions.",
+    "location": null,
+    "box": null,
+    "fix": null
+   }
+  ],
+  "elapsedMs": 10795
+ }
+}

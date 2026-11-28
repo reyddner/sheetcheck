@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F6F2EA;
+    color: #1F2124;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scan line that sweeps a sheet while it is being reviewed */
+.sc-scan {
+  top: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(230, 194, 122, 0.08) 55%, rgba(230, 194, 122, 0.55) 96%, #e6c27a 100%);
+  border-bottom: 2px solid #e6c27a;
+  animation: sc-scan 2.6s cubic-bezier(.45, 0, .55, 1) infinite;
+}
+@keyframes sc-scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(900%); }
+}
+
+/* Findings popping onto the landing mock */
+.sc-pin {
+  opacity: 0;
+  animation: sc-pin 5.2s ease-out infinite;
+}
+@keyframes sc-pin {
+  0%, 8% { opacity: 0; transform: scale(1.25); }
+  14%, 82% { opacity: 1; transform: scale(1); }
+  92%, 100% { opacity: 0; }
+}
+
+.print-only { display: none; }
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  html, body { background: #fff !important; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  .print-sheet { break-inside: avoid; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-scan, .sc-pin { animation: none; opacity: 1; }
+}

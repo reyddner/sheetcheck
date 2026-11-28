@@ -1,0 +1,112 @@
+{
+ "arquivo": "ARQ-01__base.png",
+ "ms": 72262,
+ "http": 200,
+ "resposta": {
+  "detectedSheetNumber": "ARQ-01",
+  "detectedSheetTitle": "PLANTA BAIXA",
+  "checks": [
+   {
+    "id": "title_block",
+    "shortTitle": "Title block completeness",
+    "description": "Title block present and complete: project, sheet title, sheet number, scale, date, revision, responsible engineer.",
+    "status": "PASS",
+    "reason": "Title block in bottom-right corner contains project, sheet title, sheet number, scale, date, revision, and responsible engineer with CREA.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "text_overlap",
+    "shortTitle": "Text & linework collisions",
+    "description": "Text overlapping other text, dimensions or linework.",
+    "status": "FAIL",
+    "reason": "Dimension '10,45' and grid/section line 7 overlap room labels in the WC area, and section line B-B crosses through '744,62 m²'.",
+    "location": "lower-right of the floor plan (WC area)",
+    "box": [
+     435,
+     540,
+     472,
+     625
+    ],
+    "fix": "Move the overlapping dimensions and room labels clear of each other and break section lines around text."
+   },
+   {
+    "id": "outside_border",
+    "shortTitle": "Border & title block clearance",
+    "description": "Anything drawn outside the border or over the title block.",
+    "status": "PASS",
+    "reason": "All drawing elements, tables, and notes are contained within the sheet border and clear of the title block.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "scale_north",
+    "shortTitle": "Scale & north arrow",
+    "description": "Scale stated and graphic scale/north arrow where it applies.",
+    "status": "FAIL",
+    "reason": "Scale (1:200) is stated under the plan title, but no north arrow is shown on the floor plan.",
+    "location": "top-left near floor plan title",
+    "box": [
+     35,
+     75,
+     75,
+     210
+    ],
+    "fix": "Add a north arrow next to the floor plan title."
+   },
+   {
+    "id": "missing_dimensions",
+    "shortTitle": "Main element dimensions",
+    "description": "Dimensions present on main elements; no obviously missing dimensions.",
+    "status": "PASS",
+    "reason": "Overall building dimensions (40.00 x 20.00), grid spacings (5.71), and key interior dimensions are shown.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "text_legibility",
+    "shortTitle": "Text legibility",
+    "description": "Text legibility (too small for the sheet size; aim for at least 2.5 mm on A1).",
+    "status": "PASS",
+    "reason": "Titles, schedules, notes, and title block text are legible at A3 scale.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "legend_symbols",
+    "shortTitle": "Legend, notes & symbols",
+    "description": "Legend/notes present and matching symbols used.",
+    "status": "PASS",
+    "reason": "Room schedule, door/window schedule, and notes are present and match the tags on the floor plan.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "revision_consistency",
+    "shortTitle": "Revision table consistency",
+    "description": "Revision table consistent with the revision in the title block.",
+    "status": "PASS",
+    "reason": "first issue, no revision history needed",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "nbr_6492",
+    "shortTitle": "NBR 6492 conventions",
+    "description": "Brazilian standard NBR 6492 drawing conventions (line weights, section/elevation markers, level marks).",
+    "status": "PASS",
+    "reason": "Section markers (A-A, B-B), level mark (±0,00), grid bubbles, and line weights follow NBR 6492 conventions.",
+    "location": null,
+    "box": null,
+    "fix": null
+   }
+  ],
+  "elapsedMs": 37426
+ }
+}

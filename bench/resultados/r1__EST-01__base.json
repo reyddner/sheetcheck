@@ -1,0 +1,117 @@
+{
+ "arquivo": "EST-01__base.png",
+ "ms": 57507,
+ "http": 200,
+ "resposta": {
+  "detectedSheetNumber": "EST-01",
+  "detectedSheetTitle": "LOCAÇÃO E FUNDAÇÕES",
+  "checks": [
+   {
+    "id": "title_block",
+    "shortTitle": "Title block completeness",
+    "description": "Title block present and complete: project, sheet title, sheet number, scale, date, revision, responsible engineer.",
+    "status": "PASS",
+    "reason": "Title block is complete with project, sheet title, sheet number (EST-01), scale (INDICADA), date (10/10/2026), revision (R00), and responsible engineer (CREA-GO 1014662982D).",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "text_overlap",
+    "shortTitle": "Text & linework collisions",
+    "description": "Text overlapping other text, dimensions or linework.",
+    "status": "FAIL",
+    "reason": "Gridlines 4 and 5 pass through the 'S1 — sapatas 2,00 × 2,00 m (típ.)' label, gridline 7 crosses 'S4 (PM1-PM8)', and Detail 2 title touches the title block border.",
+    "location": "center floor plan",
+    "box": [
+     290,
+     338,
+     308,
+     452
+    ],
+    "fix": "Move text labels off gridlines and shift Detail 2 title left so it does not touch the title block."
+   },
+   {
+    "id": "outside_border",
+    "shortTitle": "Border & title block clearance",
+    "description": "Anything drawn outside the border or over the title block.",
+    "status": "FAIL",
+    "reason": "The 'PLANTA' text in Detail 2 title touches the left vertical border of the title block.",
+    "location": "bottom-middle, Detail 2 title touching left edge of title block",
+    "box": [
+     740,
+     520,
+     765,
+     698
+    ],
+    "fix": "Shift Detail 2 and its title to the left so it stays clear of the title block border."
+   },
+   {
+    "id": "scale_north",
+    "shortTitle": "Scale & north arrow",
+    "description": "Scale stated and graphic scale/north arrow where it applies.",
+    "status": "FAIL",
+    "reason": "Scales are stated on all views (1:250, 1:50, 1:10), but there is no north arrow on the foundation layout plan.",
+    "location": "top-left floor plan",
+    "box": [
+     35,
+     70,
+     80,
+     320
+    ],
+    "fix": "Add a north arrow next to the foundation layout plan title."
+   },
+   {
+    "id": "missing_dimensions",
+    "shortTitle": "Main element dimensions",
+    "description": "Dimensions present on main elements; no obviously missing dimensions.",
+    "status": "PASS",
+    "reason": "Overall plan dimensions (40,00 m × 20,00 m), bay spacings (5,71 m), footing section dimensions, and base plate dimensions are all shown.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "text_legibility",
+    "shortTitle": "Text legibility",
+    "description": "Text legibility (too small for the sheet size; aim for at least 2.5 mm on A1).",
+    "status": "PASS",
+    "reason": "All titles, dimensions, table entries, notes, and title block fields are crisp and legible for an A3 sheet.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "legend_symbols",
+    "shortTitle": "Legend, notes & symbols",
+    "description": "Legend/notes present and matching symbols used.",
+    "status": "PASS",
+    "reason": "Footing schedule table, reinforcement/baseplate notes, and general notes are present and match S1, S3, and S4 on the plan.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "revision_consistency",
+    "shortTitle": "Revision table consistency",
+    "description": "Revision table consistent with the revision in the title block.",
+    "status": "PASS",
+    "reason": "first issue, no revision history needed",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "nbr_6492",
+    "shortTitle": "NBR 6492 conventions",
+    "description": "Brazilian standard NBR 6492 drawing conventions (line weights, section/elevation markers, level marks).",
+    "status": "PASS",
+    "reason": "Line weights, dashed gridlines, numbered detail callouts, and level mark (±0,00 piso) follow NBR 6492 conventions.",
+    "location": null,
+    "box": null,
+    "fix": null
+   }
+  ],
+  "elapsedMs": 55791
+ }
+}

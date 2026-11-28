@@ -1,0 +1,117 @@
+{
+ "arquivo": "ARQ-01__sem_legenda.png",
+ "ms": 29004,
+ "http": 200,
+ "resposta": {
+  "detectedSheetNumber": "ARQ-01 · 02/06",
+  "detectedSheetTitle": "PLANTA BAIXA",
+  "checks": [
+   {
+    "id": "title_block",
+    "shortTitle": "Title block completeness",
+    "description": "Title block present and complete: project, sheet title, sheet number, scale, date, revision, responsible engineer.",
+    "status": "PASS",
+    "reason": "Title block in bottom-right corner contains project, title, sheet number, scale, date, revision R00, and responsible engineer with CREA.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "text_overlap",
+    "shortTitle": "Text & linework collisions",
+    "description": "Text overlapping other text, dimensions or linework.",
+    "status": "FAIL",
+    "reason": "Section B-B dashed line crosses directly through the '744,62 m²' area text, and dimension '10,45' overlaps 'WC F' text.",
+    "location": "center of floor plan",
+    "box": [
+     310,
+     350,
+     330,
+     420
+    ],
+    "fix": "Move the '744,62 m²' label clear of the section B-B line and reposition the '10,45' dimension."
+   },
+   {
+    "id": "outside_border",
+    "shortTitle": "Border & title block clearance",
+    "description": "Anything drawn outside the border or over the title block.",
+    "status": "PASS",
+    "reason": "All drawing elements, grid bubbles, and dimensions sit cleanly inside the sheet border and clear of the title block.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "scale_north",
+    "shortTitle": "Scale & north arrow",
+    "description": "Scale stated and graphic scale/north arrow where it applies.",
+    "status": "FAIL",
+    "reason": "Scale 1:200 is stated under the floor plan title, but no north arrow is shown on the sheet.",
+    "location": "top-left floor plan title area",
+    "box": [
+     35,
+     70,
+     80,
+     290
+    ],
+    "fix": "Add a north arrow next to the floor plan title."
+   },
+   {
+    "id": "missing_dimensions",
+    "shortTitle": "Main element dimensions",
+    "description": "Dimensions present on main elements; no obviously missing dimensions.",
+    "status": "PASS",
+    "reason": "Overall building dimensions (40.00 x 20.00), grid spacings (5,71), and bathroom block dimensions (10,45 x 5,30) are present.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "text_legibility",
+    "shortTitle": "Text legibility",
+    "description": "Text legibility (too small for the sheet size; aim for at least 2.5 mm on A1).",
+    "status": "PASS",
+    "reason": "Title block text and main floor plan annotations are crisp and legible.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "legend_symbols",
+    "shortTitle": "Legend, notes & symbols",
+    "description": "Legend/notes present and matching symbols used.",
+    "status": "FAIL",
+    "reason": "No legend or general notes block is present on the sheet to explain door (P1, PI1-PI4), window (J1-J14), and symbol conventions.",
+    "location": "right side above title block",
+    "box": [
+     180,
+     695,
+     730,
+     980
+    ],
+    "fix": "Add a legend and general notes block above the title block."
+   },
+   {
+    "id": "revision_consistency",
+    "shortTitle": "Revision table consistency",
+    "description": "Revision table consistent with the revision in the title block.",
+    "status": "PASS",
+    "reason": "first issue, no revision history needed",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "nbr_6492",
+    "shortTitle": "NBR 6492 conventions",
+    "description": "Brazilian standard NBR 6492 drawing conventions (line weights, section/elevation markers, level marks).",
+    "status": "PASS",
+    "reason": "Line weights, section markers (A-A, B-B), and level mark (±0,00) follow NBR 6492 conventions.",
+    "location": null,
+    "box": null,
+    "fix": null
+   }
+  ],
+  "elapsedMs": 12394
+ }
+}

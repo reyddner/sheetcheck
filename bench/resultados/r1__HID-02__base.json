@@ -1,0 +1,117 @@
+{
+ "arquivo": "HID-02__base.png",
+ "ms": 22684,
+ "http": 200,
+ "resposta": {
+  "detectedSheetNumber": "HID-02",
+  "detectedSheetTitle": "ÁGUA FRIA E ESGOTO — BLOCO",
+  "checks": [
+   {
+    "id": "title_block",
+    "shortTitle": "Title block completeness",
+    "description": "Title block present and complete: project, sheet title, sheet number, scale, date, revision, responsible engineer.",
+    "status": "PASS",
+    "reason": "All required fields (project, title, sheet number, scale, date, revision R00, and responsible engineer with CREA) are present and legible.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "text_overlap",
+    "shortTitle": "Text & linework collisions",
+    "description": "Text overlapping other text, dimensions or linework.",
+    "status": "FAIL",
+    "reason": "Multiple text labels overlap pipe linework and symbols in the isometric diagram (e.g., 'ponto c... 24 kPa', 'alimentador DN 25') and in the DML room.",
+    "location": "bottom-left isometric diagram",
+    "box": [
+     638,
+     286,
+     895,
+     438
+    ],
+    "fix": "Reposition overlapping callouts and labels clear of pipe linework and symbols."
+   },
+   {
+    "id": "outside_border",
+    "shortTitle": "Border & title block clearance",
+    "description": "Anything drawn outside the border or over the title block.",
+    "status": "PASS",
+    "reason": "All views, tables, notes, and the title block are contained within the sheet border.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "scale_north",
+    "shortTitle": "Scale & north arrow",
+    "description": "Scale stated and graphic scale/north arrow where it applies.",
+    "status": "FAIL",
+    "reason": "Scales are stated under each view (1:75 and 1:200), but no north arrow is shown on the floor plan.",
+    "location": "top-left floor plan",
+    "box": [
+     37,
+     74,
+     73,
+     456
+    ],
+    "fix": "Add a north arrow next to the floor plan title."
+   },
+   {
+    "id": "missing_dimensions",
+    "shortTitle": "Main element dimensions",
+    "description": "Dimensions present on main elements; no obviously missing dimensions.",
+    "status": "FAIL",
+    "reason": "No linear dimensions are shown on the floor plan to locate walls, fixtures, or pipe routing.",
+    "location": "top-left floor plan",
+    "box": [
+     135,
+     166,
+     502,
+     590
+    ],
+    "fix": "Add overall building and key pipe-routing dimensions to the floor plan."
+   },
+   {
+    "id": "text_legibility",
+    "shortTitle": "Text legibility",
+    "description": "Text legibility (too small for the sheet size; aim for at least 2.5 mm on A1).",
+    "status": "PASS",
+    "reason": "Titles, tables, notes, and title block text are crisp and legible for an A3 sheet.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "legend_symbols",
+    "shortTitle": "Legend, notes & symbols",
+    "description": "Legend/notes present and matching symbols used.",
+    "status": "PASS",
+    "reason": "Legend, sizing tables, and notes are present on the right and match the symbols used in the drawings.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "revision_consistency",
+    "shortTitle": "Revision table consistency",
+    "description": "Revision table consistent with the revision in the title block.",
+    "status": "PASS",
+    "reason": "first issue, no revision history needed",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "nbr_6492",
+    "shortTitle": "NBR 6492 conventions",
+    "description": "Brazilian standard NBR 6492 drawing conventions (line weights, section/elevation markers, level marks).",
+    "status": "PASS",
+    "reason": "Line weights, numbered view titles with scales, and level marks follow NBR 6492 conventions.",
+    "location": null,
+    "box": null,
+    "fix": null
+   }
+  ],
+  "elapsedMs": 21905
+ }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "SheetCheck",
+  "description": "Pre-delivery construction drawing review for civil, structural, architectural, and MEP sheets under Brazilian standard NBR 6492.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

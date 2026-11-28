@@ -1,0 +1,350 @@
+{
+  "gerado_em": "2026-11-28T14:42:19.922481-03:00",
+  "casos": [
+    {
+      "arquivo": "ARQ-01__tb_sem_responsavel.png",
+      "folha": "ARQ-01",
+      "defeito": "tb_sem_responsavel",
+      "alvo": "title_block",
+      "esperado": "FAIL",
+      "removidos": 3,
+      "inseridos": 0,
+      "descricao": "Nome, registro CREA do responsável e valor da data apagados."
+    },
+    {
+      "arquivo": "ARQ-01__rev_sem_tabela.png",
+      "folha": "ARQ-01",
+      "defeito": "rev_sem_tabela",
+      "alvo": "revision_consistency",
+      "esperado": "FAIL",
+      "removidos": 1,
+      "inseridos": 1,
+      "descricao": "Texto R00 substituído por R02 no carimbo, sem tabela de revisões."
+    },
+    {
+      "arquivo": "ARQ-01__sem_escala.png",
+      "folha": "ARQ-01",
+      "defeito": "sem_escala",
+      "alvo": "scale_north",
+      "esperado": "FAIL",
+      "removidos": 2,
+      "inseridos": 0,
+      "descricao": "Escalas dos títulos de vistas e valor INDICADA apagados."
+    },
+    {
+      "arquivo": "ARQ-01__texto_sobreposto.png",
+      "folha": "ARQ-01",
+      "defeito": "texto_sobreposto",
+      "alvo": "text_overlap",
+      "esperado": "FAIL",
+      "removidos": 0,
+      "inseridos": 1,
+      "descricao": "Texto de 3 mm cruza a nota existente: Cotas em metros; conferir com a estrutura (EST-01) antes da execução."
+    },
+    {
+      "arquivo": "ARQ-01__fora_da_moldura.png",
+      "folha": "ARQ-01",
+      "defeito": "fora_da_moldura",
+      "alvo": "outside_border",
+      "esperado": "FAIL",
+      "removidos": 0,
+      "inseridos": 2,
+      "descricao": "Texto de 3,5 mm e retângulo atravessam a moldura direita a partir do carimbo."
+    },
+    {
+      "arquivo": "ARQ-01__sem_cotas.png",
+      "folha": "ARQ-01",
+      "defeito": "sem_cotas",
+      "alvo": "missing_dimensions",
+      "esperado": "FAIL",
+      "removidos": 42,
+      "inseridos": 0,
+      "descricao": "Todas as DIMENSION e textos de camada de cotas apagados do modelspace."
+    },
+    {
+      "arquivo": "ARQ-01__sem_legenda.png",
+      "folha": "ARQ-01",
+      "defeito": "sem_legenda",
+      "alvo": "legend_symbols",
+      "esperado": "FAIL",
+      "removidos": 86,
+      "inseridos": 0,
+      "descricao": "Quadros, tabelas e notas da coluna lateral removidos, incluindo suas linhas; desenho preservado."
+    },
+    {
+      "arquivo": "ARQ-01__sem_niveis_cortes.png",
+      "folha": "ARQ-01",
+      "defeito": "sem_niveis_cortes",
+      "alvo": "nbr_6492",
+      "esperado": "FAIL",
+      "removidos": 20,
+      "inseridos": 0,
+      "descricao": "Marcas de nível e linhas de corte com letras/símbolos das extremidades apagadas."
+    },
+    {
+      "arquivo": "EST-01__tb_sem_responsavel.png",
+      "folha": "EST-01",
+      "defeito": "tb_sem_responsavel",
+      "alvo": "title_block",
+      "esperado": "FAIL",
+      "removidos": 3,
+      "inseridos": 0,
+      "descricao": "Nome, registro CREA do responsável e valor da data apagados."
+    },
+    {
+      "arquivo": "EST-01__rev_sem_tabela.png",
+      "folha": "EST-01",
+      "defeito": "rev_sem_tabela",
+      "alvo": "revision_consistency",
+      "esperado": "FAIL",
+      "removidos": 1,
+      "inseridos": 1,
+      "descricao": "Texto R00 substituído por R02 no carimbo, sem tabela de revisões."
+    },
+    {
+      "arquivo": "EST-01__sem_escala.png",
+      "folha": "EST-01",
+      "defeito": "sem_escala",
+      "alvo": "scale_north",
+      "esperado": "FAIL",
+      "removidos": 4,
+      "inseridos": 0,
+      "descricao": "Escalas dos títulos de vistas e valor INDICADA apagados."
+    },
+    {
+      "arquivo": "EST-01__texto_sobreposto.png",
+      "folha": "EST-01",
+      "defeito": "texto_sobreposto",
+      "alvo": "text_overlap",
+      "esperado": "FAIL",
+      "removidos": 0,
+      "inseridos": 1,
+      "descricao": "Texto de 3 mm cruza a nota existente: Pilares: eixo forte no plano do pórtico."
+    },
+    {
+      "arquivo": "EST-01__fora_da_moldura.png",
+      "folha": "EST-01",
+      "defeito": "fora_da_moldura",
+      "alvo": "outside_border",
+      "esperado": "FAIL",
+      "removidos": 0,
+      "inseridos": 2,
+      "descricao": "Texto de 3,5 mm e retângulo atravessam a moldura direita a partir do carimbo."
+    },
+    {
+      "arquivo": "EST-01__sem_cotas.png",
+      "folha": "EST-01",
+      "defeito": "sem_cotas",
+      "alvo": "missing_dimensions",
+      "esperado": "FAIL",
+      "removidos": 39,
+      "inseridos": 0,
+      "descricao": "Todas as DIMENSION e textos de camada de cotas apagados do modelspace."
+    },
+    {
+      "arquivo": "EST-01__sem_legenda.png",
+      "folha": "EST-01",
+      "defeito": "sem_legenda",
+      "alvo": "legend_symbols",
+      "esperado": "FAIL",
+      "removidos": 49,
+      "inseridos": 0,
+      "descricao": "Quadros, tabelas e notas da coluna lateral removidos, incluindo suas linhas; desenho preservado."
+    },
+    {
+      "arquivo": "EST-01__sem_niveis_cortes.png",
+      "folha": "EST-01",
+      "defeito": "sem_niveis_cortes",
+      "alvo": "nbr_6492",
+      "esperado": "FAIL",
+      "removidos": 4,
+      "inseridos": 0,
+      "descricao": "Marcas de nível e linhas de corte com letras/símbolos das extremidades apagadas."
+    },
+    {
+      "arquivo": "ELE-01__tb_sem_responsavel.png",
+      "folha": "ELE-01",
+      "defeito": "tb_sem_responsavel",
+      "alvo": "title_block",
+      "esperado": "FAIL",
+      "removidos": 3,
+      "inseridos": 0,
+      "descricao": "Nome, registro CREA do responsável e valor da data apagados."
+    },
+    {
+      "arquivo": "ELE-01__rev_sem_tabela.png",
+      "folha": "ELE-01",
+      "defeito": "rev_sem_tabela",
+      "alvo": "revision_consistency",
+      "esperado": "FAIL",
+      "removidos": 1,
+      "inseridos": 1,
+      "descricao": "Texto R00 substituído por R02 no carimbo, sem tabela de revisões."
+    },
+    {
+      "arquivo": "ELE-01__sem_escala.png",
+      "folha": "ELE-01",
+      "defeito": "sem_escala",
+      "alvo": "scale_north",
+      "esperado": "FAIL",
+      "removidos": 2,
+      "inseridos": 0,
+      "descricao": "Escalas dos títulos de vistas e valor INDICADA apagados."
+    },
+    {
+      "arquivo": "ELE-01__texto_sobreposto.png",
+      "folha": "ELE-01",
+      "defeito": "texto_sobreposto",
+      "alvo": "text_overlap",
+      "esperado": "FAIL",
+      "removidos": 0,
+      "inseridos": 1,
+      "descricao": "Texto de 3 mm cruza a nota existente: Conferir pontos com o layout de uso do galpão."
+    },
+    {
+      "arquivo": "ELE-01__fora_da_moldura.png",
+      "folha": "ELE-01",
+      "defeito": "fora_da_moldura",
+      "alvo": "outside_border",
+      "esperado": "FAIL",
+      "removidos": 0,
+      "inseridos": 2,
+      "descricao": "Texto de 3,5 mm e retângulo atravessam a moldura direita a partir do carimbo."
+    },
+    {
+      "arquivo": "ELE-01__sem_cotas.png",
+      "folha": "ELE-01",
+      "defeito": "sem_cotas",
+      "alvo": "missing_dimensions",
+      "esperado": "FAIL",
+      "removidos": 9,
+      "inseridos": 0,
+      "descricao": "Todas as DIMENSION e textos de camada de cotas apagados do modelspace."
+    },
+    {
+      "arquivo": "ELE-01__sem_legenda.png",
+      "folha": "ELE-01",
+      "defeito": "sem_legenda",
+      "alvo": "legend_symbols",
+      "esperado": "FAIL",
+      "removidos": 38,
+      "inseridos": 0,
+      "descricao": "Quadros, tabelas e notas da coluna lateral removidos, incluindo suas linhas; desenho preservado."
+    },
+    {
+      "arquivo": "HID-02__tb_sem_responsavel.png",
+      "folha": "HID-02",
+      "defeito": "tb_sem_responsavel",
+      "alvo": "title_block",
+      "esperado": "FAIL",
+      "removidos": 3,
+      "inseridos": 0,
+      "descricao": "Nome, registro CREA do responsável e valor da data apagados."
+    },
+    {
+      "arquivo": "HID-02__rev_sem_tabela.png",
+      "folha": "HID-02",
+      "defeito": "rev_sem_tabela",
+      "alvo": "revision_consistency",
+      "esperado": "FAIL",
+      "removidos": 1,
+      "inseridos": 1,
+      "descricao": "Texto R00 substituído por R02 no carimbo, sem tabela de revisões."
+    },
+    {
+      "arquivo": "HID-02__sem_escala.png",
+      "folha": "HID-02",
+      "defeito": "sem_escala",
+      "alvo": "scale_north",
+      "esperado": "FAIL",
+      "removidos": 3,
+      "inseridos": 0,
+      "descricao": "Escalas dos títulos de vistas e valor INDICADA apagados."
+    },
+    {
+      "arquivo": "HID-02__texto_sobreposto.png",
+      "folha": "HID-02",
+      "defeito": "texto_sobreposto",
+      "alvo": "text_overlap",
+      "esperado": "FAIL",
+      "removidos": 0,
+      "inseridos": 1,
+      "descricao": "Texto de 3 mm cruza a nota existente: Ventilação primária até 0,30 m acima da cobertura; registros de gaveta no barrilete e em cada"
+    },
+    {
+      "arquivo": "HID-02__fora_da_moldura.png",
+      "folha": "HID-02",
+      "defeito": "fora_da_moldura",
+      "alvo": "outside_border",
+      "esperado": "FAIL",
+      "removidos": 0,
+      "inseridos": 2,
+      "descricao": "Texto de 3,5 mm e retângulo atravessam a moldura direita a partir do carimbo."
+    },
+    {
+      "arquivo": "HID-02__sem_legenda.png",
+      "folha": "HID-02",
+      "defeito": "sem_legenda",
+      "alvo": "legend_symbols",
+      "esperado": "FAIL",
+      "removidos": 126,
+      "inseridos": 0,
+      "descricao": "Quadros, tabelas e notas da coluna lateral removidos, incluindo suas linhas; desenho preservado."
+    }
+  ],
+  "bases": [
+    {
+      "arquivo": "ARQ-01__base.png",
+      "folha": "ARQ-01"
+    },
+    {
+      "arquivo": "EST-01__base.png",
+      "folha": "EST-01"
+    },
+    {
+      "arquivo": "ELE-01__base.png",
+      "folha": "ELE-01"
+    },
+    {
+      "arquivo": "HID-02__base.png",
+      "folha": "HID-02"
+    }
+  ],
+  "pulados": [
+    {
+      "folha": "ARQ-01",
+      "defeito": "sem_norte",
+      "motivo": "Não existe norte visível nos viewports desta folha."
+    },
+    {
+      "folha": "EST-01",
+      "defeito": "sem_norte",
+      "motivo": "Não existe norte visível nos viewports desta folha."
+    },
+    {
+      "folha": "ELE-01",
+      "defeito": "sem_norte",
+      "motivo": "Não existe norte visível nos viewports desta folha."
+    },
+    {
+      "folha": "ELE-01",
+      "defeito": "sem_niveis_cortes",
+      "motivo": "Não existem níveis nem indicações de corte visíveis nesta folha."
+    },
+    {
+      "folha": "HID-02",
+      "defeito": "sem_norte",
+      "motivo": "Não existe norte visível nos viewports desta folha."
+    },
+    {
+      "folha": "HID-02",
+      "defeito": "sem_cotas",
+      "motivo": "Não há cotas visíveis nesta folha; cotas do arquivo pertencem a outros layouts."
+    },
+    {
+      "folha": "HID-02",
+      "defeito": "sem_niveis_cortes",
+      "motivo": "Não existem níveis nem indicações de corte visíveis nesta folha."
+    }
+  ]
+}

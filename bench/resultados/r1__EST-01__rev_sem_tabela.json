@@ -1,0 +1,112 @@
+{
+ "arquivo": "EST-01__rev_sem_tabela.png",
+ "ms": 48280,
+ "http": 200,
+ "resposta": {
+  "detectedSheetNumber": "EST-01 · 01/06",
+  "detectedSheetTitle": "LOCAÇÃO E FUNDAÇÕES",
+  "checks": [
+   {
+    "id": "title_block",
+    "shortTitle": "Title block completeness",
+    "description": "Title block present and complete: project, sheet title, sheet number, scale, date, revision, responsible engineer.",
+    "status": "PASS",
+    "reason": "Title block is complete with project, sheet title, sheet number, scale, date, revision R02, and responsible engineer with CREA.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "text_overlap",
+    "shortTitle": "Text & linework collisions",
+    "description": "Text overlapping other text, dimensions or linework.",
+    "status": "PASS",
+    "reason": "Text, dimensions, and notes are clearly separated without significant overlapping.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "outside_border",
+    "shortTitle": "Border & title block clearance",
+    "description": "Anything drawn outside the border or over the title block.",
+    "status": "PASS",
+    "reason": "All drawing elements and annotations are contained within the sheet border.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "scale_north",
+    "shortTitle": "Scale & north arrow",
+    "description": "Scale stated and graphic scale/north arrow where it applies.",
+    "status": "FAIL",
+    "reason": "Scales are stated for each view, but the foundation location plan is missing a north arrow.",
+    "location": "top-left location plan",
+    "box": [
+     35,
+     70,
+     95,
+     320
+    ],
+    "fix": "Add a north arrow next to the foundation location plan."
+   },
+   {
+    "id": "missing_dimensions",
+    "shortTitle": "Main element dimensions",
+    "description": "Dimensions present on main elements; no obviously missing dimensions.",
+    "status": "PASS",
+    "reason": "Main plan, footing section, and base plate detail all include clear dimensions.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "text_legibility",
+    "shortTitle": "Text legibility",
+    "description": "Text legibility (too small for the sheet size; aim for at least 2.5 mm on A1).",
+    "status": "PASS",
+    "reason": "All labels, tables, and notes are sharp and legible for an A3 sheet.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "legend_symbols",
+    "shortTitle": "Legend, notes & symbols",
+    "description": "Legend/notes present and matching symbols used.",
+    "status": "PASS",
+    "reason": "Footing schedule table and general notes match the symbols used in the plan.",
+    "location": null,
+    "box": null,
+    "fix": null
+   },
+   {
+    "id": "revision_consistency",
+    "shortTitle": "Revision table consistency",
+    "description": "Revision table consistent with the revision in the title block.",
+    "status": "FAIL",
+    "reason": "Title block indicates revision R02, but no revision history table is present on the sheet.",
+    "location": "bottom-right title block",
+    "box": [
+     868,
+     822,
+     902,
+     868
+    ],
+    "fix": "Add a revision history table matching revision R02."
+   },
+   {
+    "id": "nbr_6492",
+    "shortTitle": "NBR 6492 conventions",
+    "description": "Brazilian standard NBR 6492 drawing conventions (line weights, section/elevation markers, level marks).",
+    "status": "PASS",
+    "reason": "Line weights, view titles, scale callouts, and level marks follow NBR 6492 conventions.",
+    "location": null,
+    "box": null,
+    "fix": null
+   }
+  ],
+  "elapsedMs": 31510
+ }
+}
