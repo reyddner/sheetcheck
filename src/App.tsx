@@ -1,10 +1,11 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Header, Logo } from './components/Header';
 import { AccuracySection, HowItWorks, benchHeadline } from './components/HowToUseNote';
 import { Marker, SheetViewer, SheetViewerHandle } from './components/ImageInspectModal';
 import { ChecklistPanel, failKey } from './components/SheetCard';
 import { ReadinessBar, SheetRail } from './components/SummaryBar';
 import { UploadPanel } from './components/UploadPanel';
+import { DICTS, Dict, Lang, LangContext, detectLang, saveLang } from './i18n';
 import { CheckItem, ReviewContext, SheetEntry, SheetReviewResult } from './types/review';
 import { makeTitleBlockCrop, processImageFile, renderPdfToSheetImages } from './utils/pdfRenderer';
 import { computeReadiness, computeSheetStats, formatPunchListReport } from './utils/reportFormatter';
@@ -17,9 +18,9 @@ function createSheetId(): string {
   return `sheet-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 }
 
-function markersFor(sheet: SheetEntry): Marker[] {
+function markersFor(sheet: SheetEntry, t: Dict): Marker[] {
   const fails = sheet.review?.checks.filter((c) => c.status === 'FAIL') ?? [];
-  return fails.flatMap((c, i) => (c.box ? [{ n: i + 1, key: failKey(sheet.id, c.id), box: c.box, label: c.shortTitle }] : []));
+  return fails.flatMap((c, i) => (c.box ? [{ n: i + 1, key: failKey(sheet.id, c.id), box: c.box, label: t.checks[c.id] }] : []));
 }
 
 export default function App() {
@@ -35,6 +36,16 @@ export default function App() {
   const [isRunningBatch, setIsRunningBatch] = useState(false);
   const [copiedReport, setCopiedReport] = useState(false);
   const [sampleBusy, setSampleBusy] = useState(false);
+  const [lang, setLangState] = useState<Lang>(detectLang);
+  const t = DICTS[lang];
+  const setLang = useCallback((l: Lang) => {
+    setLangState(l);
+    saveLang(l);
+  }, []);
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+  const i18n = useMemo(() => ({ lang, t, setLang }), [lang, t, setLang]);
 
   const patch = (id: string, p: Partial<SheetEntry>) =>
     setSheets((prev) => prev.map((s) => (s.id === id ? { ...s, ...p } : s)));
@@ -53,31 +64,32 @@ export default function App() {
           projectName: ctx.projectName,
           discipline: ctx.discipline,
           sheetSize: ctx.sheetSize,
+          lang,
         }),
       });
       let payload: unknown = null;
       try {
         payload = await response.json();
       } catch {
-        throw new Error(`Server returned an unreadable response (HTTP ${response.status}).`);
+        throw new Error(t.unreadable(response.status));
       }
       if (!response.ok) {
         const msg =
           payload && typeof payload === 'object' && typeof (payload as { error?: unknown }).error === 'string'
             ? (payload as { error: string }).error
-            : `Review request failed (HTTP ${response.status}).`;
+            : t.requestFailed(response.status);
         throw new Error(msg);
       }
       const review = payload as SheetReviewResult;
-      if (!review || !Array.isArray(review.checks)) throw new Error('Review response did not contain a valid checklist.');
+      if (!review || !Array.isArray(review.checks)) throw new Error(t.invalidChecklist);
       patch(sheet.id, { status: 'done', errorMessage: null, review });
     } catch (err) {
       patch(sheet.id, {
         status: 'error',
-        errorMessage: err instanceof Error ? err.message : 'Unable to complete review for this sheet.',
+        errorMessage: err instanceof Error ? err.message : t.unableToReview,
       });
     }
-  }, []);
+  }, [lang, t]);
 
   const runQueue = useCallback(
     async (queue: SheetEntry[], ctx: ReviewContext) => {
@@ -111,15 +123,15 @@ export default function App() {
         const isPdf = file.type === 'application/pdf' || lower.endsWith('.pdf');
         const isImage = /image\/(png|jpeg)/.test(file.type) || /\.(png|jpe?g)$/.test(lower);
         if (!isPdf && !isImage) {
-          errors.push(`Unsupported file type: ${file.name} (use PNG, JPG, or PDF).`);
+          errors.push(t.unsupported(file.name));
           continue;
         }
         try {
           const pages = isPdf
-            ? await renderPdfToSheetImages(file, (n, t) => setPreparingMessage(`Rendering ${file.name}, page ${n} of ${t}…`))
+            ? await renderPdfToSheetImages(file, (n, total) => setPreparingMessage(t.rendering(file.name, n, total)), t.pageWord)
             : [await processImageFile(file)];
           for (const page of pages) {
-            setPreparingMessage(`Preparing ${page.sheetLabel}…`);
+            setPreparingMessage(t.preparing(page.sheetLabel));
             added.push({
               id: createSheetId(),
               fileName: file.name,
@@ -139,7 +151,7 @@ export default function App() {
             });
           }
         } catch (err) {
-          errors.push(`${file.name}: ${err instanceof Error ? err.message : 'could not be processed.'}`);
+          errors.push(`${file.name}: ${err instanceof Error ? err.message : t.couldNotProcess}`);
         }
       }
 
@@ -152,7 +164,7 @@ export default function App() {
         await runQueue(added, ctx);
       }
     },
-    [context, runQueue]
+    [context, runQueue, t]
   );
 
   const handleLoadSample = useCallback(async () => {
@@ -161,16 +173,16 @@ export default function App() {
       const res = await fetch(SAMPLE_URL);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const blob = await res.blob();
-      const file = new File([blob], 'Sample — ARQ-01 floor plan (A3, planted errors).jpg', { type: 'image/jpeg' });
-      const ctx: ReviewContext = { projectName: 'Sample: steel warehouse 20 × 40 m', discipline: 'Architecture', sheetSize: 'A3' };
+      const file = new File([blob], t.sampleFileName, { type: 'image/jpeg' });
+      const ctx: ReviewContext = { projectName: t.sampleProject, discipline: 'Architecture', sheetSize: 'A3' };
       setContext(ctx);
       await handleFilesSelected([file], ctx, true);
     } catch (err) {
-      setUploadError(`Could not load the sample sheet (${err instanceof Error ? err.message : 'network error'}).`);
+      setUploadError(t.sampleError(err instanceof Error ? err.message : t.networkError));
     } finally {
       setSampleBusy(false);
     }
-  }, [handleFilesSelected]);
+  }, [handleFilesSelected, t]);
 
   const handleRunReview = useCallback(() => {
     if (isRunningBatch) return;
@@ -206,7 +218,7 @@ export default function App() {
   const hasReviewedSheets = useMemo(() => sheets.some((s) => s.status === 'done' && s.review), [sheets]);
 
   const handleCopyReport = useCallback(async () => {
-    const text = formatPunchListReport(sheets, context);
+    const text = formatPunchListReport(sheets, context, t);
     try {
       await navigator.clipboard.writeText(text);
     } catch {
@@ -221,10 +233,10 @@ export default function App() {
     }
     setCopiedReport(true);
     window.setTimeout(() => setCopiedReport(false), 2500);
-  }, [sheets, context]);
+  }, [sheets, context, t]);
 
   const selected = sheets.find((s) => s.id === selectedId) ?? sheets[0] ?? null;
-  const markers = selected ? markersFor(selected) : [];
+  const markers = selected ? markersFor(selected, t) : [];
 
   const locate = (c: CheckItem) => {
     if (!selected) return;
@@ -233,6 +245,7 @@ export default function App() {
   };
 
   return (
+    <LangContext.Provider value={i18n}>
     <div id="top" className="flex min-h-screen flex-col bg-[#F4F0E8] text-[#1E2023]">
       <Header
         hasReviewedSheets={hasReviewedSheets}
@@ -257,7 +270,7 @@ export default function App() {
           hasSheets={sheets.length > 0}
           onLoadSample={handleLoadSample}
           sampleBusy={sampleBusy}
-          benchHeadline={benchHeadline()}
+          benchHeadline={benchHeadline(t)}
         />
 
         {selected && (
@@ -294,29 +307,30 @@ export default function App() {
       <footer className="no-print border-t border-[#E2DACB] py-6">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-3 px-4 text-xs text-[#767980] sm:px-6 lg:px-8">
           <Logo className="h-5 w-5" />
-          <span>SheetCheck · AI pre-delivery review for construction drawings · NBR 6492</span>
-          <span className="ml-auto">Built with Gemini in Google AI Studio. A second reviewer, not a signature.</span>
+          <span>{t.footerA}</span>
+          <span className="ml-auto">{t.footerB}</span>
         </div>
       </footer>
 
-      <PrintReport sheets={sheets} context={context} />
+      <PrintReport sheets={sheets} context={context} t={t} />
     </div>
+    </LangContext.Provider>
   );
 }
 
 /** Print-only report: verdict, then each sheet with its pinned issues and fixes. Saved via the browser's "Save as PDF". */
-function PrintReport({ sheets, context }: { sheets: SheetEntry[]; context: ReviewContext }) {
+function PrintReport({ sheets, context, t }: { sheets: SheetEntry[]; context: ReviewContext; t: Dict }) {
   const reviewed = sheets.filter((s) => s.status === 'done' && s.review);
   if (reviewed.length === 0) return null;
-  const r = computeReadiness(sheets);
+  const r = computeReadiness(sheets, t);
   return (
     <div className="print-only text-[#1E2023]">
       <div className="flex items-center gap-3 border-b-2 border-[#1E2023] pb-3">
         <Logo className="h-9 w-9" />
         <div>
-          <div className="font-display text-xl font-bold">SheetCheck review report</div>
+          <div className="font-display text-xl font-bold">{t.reportTitle}</div>
           <div className="text-xs text-[#4A4D52]">
-            {context.projectName || 'Untitled project'} · {new Date().toISOString().slice(0, 10)} · {reviewed.length} sheet(s)
+            {context.projectName || t.untitled} · {new Date().toISOString().slice(0, 10)} · {t.nSheets(reviewed.length)}
           </div>
         </div>
         <div className="ml-auto text-right font-display text-lg font-bold">{r.headline}</div>
@@ -329,7 +343,7 @@ function PrintReport({ sheets, context }: { sheets: SheetEntry[]; context: Revie
             <div className="text-sm font-bold">
               {s.review!.detectedSheetNumber ?? ''} {s.review!.detectedSheetTitle ?? s.sheetLabel}
               <span className="ml-2 font-normal text-[#4A4D52]">
-                {st.failCount} to fix · {st.cantTellCount} to check by eye · score {st.scorePercent ?? '–'}%
+                {t.sheetLine(st.failCount, st.cantTellCount, String(st.scorePercent ?? '–'))}
               </span>
             </div>
             <div className="relative mt-2 w-full" style={{ aspectRatio: `${s.width} / ${s.height}` }}>
@@ -358,16 +372,16 @@ function PrintReport({ sheets, context }: { sheets: SheetEntry[]; context: Revie
               {fails.map((c, i) => (
                 <li key={c.id}>
                   <b>
-                    {i + 1}. {c.shortTitle}:
+                    {i + 1}. {t.checks[c.id]}:
                   </b>{' '}
-                  {c.reason} {c.fix && <i>Fix: {c.fix}</i>}
+                  {c.reason} {c.fix && <i>{t.fixLabel} {c.fix}</i>}
                 </li>
               ))}
               {s.review!.checks
                 .filter((c) => c.status === "CAN'T TELL")
                 .map((c) => (
                   <li key={c.id} className="text-[#6B6E74]">
-                    Check by eye: {c.shortTitle}: {c.reason}
+                    {t.byEyeLabel} {t.checks[c.id]}: {c.reason}
                   </li>
                 ))}
             </ol>

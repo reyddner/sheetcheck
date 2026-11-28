@@ -18,6 +18,10 @@ Each check returns PASS, FAIL or CHECK BY EYE. The model is told never to guess 
 
 Built with Gemini in Google AI Studio (React + Vite + Express).
 
+The interface is bilingual: an EN / PT-BR switch sits in the header. Browsers set to Portuguese open in PT-BR,
+everyone else in English, and the choice is remembered. In PT-BR the model writes the reasons and fixes in
+Portuguese, and the punch list and PDF report come out in Portuguese too (strings live in `src/i18n.ts`).
+
 ## Run locally
 
 ```bash

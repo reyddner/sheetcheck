@@ -1,5 +1,6 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { Maximize, Minus, Plus } from 'lucide-react';
+import { useI18n } from '../i18n';
 import { Box2D, SheetEntry } from '../types/review';
 
 export interface Marker {
@@ -33,6 +34,7 @@ export const SheetViewer = forwardRef<SheetViewerHandle, SheetViewerProps>(funct
   { sheet, markers, activeKey, onHoverMarker, onClickMarker },
   ref
 ) {
+  const { t } = useI18n();
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const [view, setView] = useState<View>({ s: 0.1, x: 0, y: 0 });
   const [animate, setAnimate] = useState(false);
@@ -193,23 +195,23 @@ export const SheetViewer = forwardRef<SheetViewerHandle, SheetViewerProps>(funct
       </div>
 
       <div className="absolute bottom-3 right-3 flex items-center gap-1 rounded-lg bg-black/55 p-1 text-white backdrop-blur">
-        <button className="rounded-md p-1.5 hover:bg-white/15" onClick={() => step(1 / 1.5)} aria-label="Zoom out">
+        <button className="rounded-md p-1.5 hover:bg-white/15" onClick={() => step(1 / 1.5)} aria-label={t.zoomOut}>
           <Minus className="h-4 w-4" />
         </button>
         <span className="w-12 text-center font-mono text-[11px]">{Math.round((view.s / fitScale()) * 100)}%</span>
-        <button className="rounded-md p-1.5 hover:bg-white/15" onClick={() => step(1.5)} aria-label="Zoom in">
+        <button className="rounded-md p-1.5 hover:bg-white/15" onClick={() => step(1.5)} aria-label={t.zoomIn}>
           <Plus className="h-4 w-4" />
         </button>
-        <button className="rounded-md p-1.5 hover:bg-white/15" onClick={fit} aria-label="Fit sheet">
+        <button className="rounded-md p-1.5 hover:bg-white/15" onClick={fit} aria-label={t.fitSheet}>
           <Maximize className="h-4 w-4" />
         </button>
       </div>
       <div className="pointer-events-none absolute bottom-3 left-3 rounded-md bg-black/45 px-2 py-1 font-mono text-[10.5px] text-white/75">
-        scroll to zoom · drag to pan · double-click to fit
+        {t.viewerHint}
       </div>
       {analyzing && (
         <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-2 rounded-md bg-[#A8792E] px-2.5 py-1 text-xs font-semibold text-white shadow">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-white" /> Reviewing sheet…
+          <span className="h-2 w-2 animate-pulse rounded-full bg-white" /> {t.reviewingSheet}
         </div>
       )}
     </div>

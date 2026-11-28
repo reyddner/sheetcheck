@@ -173,11 +173,15 @@ async function startServer() {
         discipline,
         sheetSize,
         titleCropBase64,
+        lang,
       } = req.body ?? {};
       const startedAt = Date.now();
+      const pt = lang === 'pt-BR';
+      const L = (en: string, ptText: string) => (pt ? ptText : en);
+      const outLang = pt ? 'Brazilian Portuguese (pt-BR)' : 'English';
 
       if (typeof imageBase64 !== 'string' || !imageBase64.trim()) {
-        res.status(400).json({ error: 'Missing drawing image data.' });
+        res.status(400).json({ error: L('Missing drawing image data.', 'Imagem da prancha não recebida.') });
         return;
       }
 
@@ -221,18 +225,19 @@ CRITICAL RULES:
 3. Evaluate ALL 9 checks listed in the prompt using their exact "id" values.
 4. For every check:
    - "status" must be strictly one of: "PASS", "FAIL", or "CAN'T TELL".
-   - "reason" must be a single concise, specific line in English describing what is directly visible on the sheet (or stating clearly why the image does not allow judging it).
-   - "location": when status is "FAIL", provide the approximate location on the sheet (e.g., "bottom-right title block", "top-right quadrant", "center floor plan", "left margin", "upper-middle section A-A"). When status is "PASS" or "CAN'T TELL", set "location" to "".
+   - "reason" must be a single concise, specific line in ${outLang} describing what is directly visible on the sheet (or stating clearly why the image does not allow judging it).
+   - "location": when status is "FAIL", provide the approximate location on the sheet, in ${outLang} (e.g., "bottom-right title block", "top-right quadrant", "center floor plan", "left margin", "upper-middle section A-A"). When status is "PASS" or "CAN'T TELL", set "location" to "".
    - "box": when status is "FAIL" and the problem is at a specific place on the sheet, give its bounding box on the FULL SHEET image (image 1) as [ymin, xmin, ymax, xmax] normalised to 0-1000. Draw it tight around the offending element (or around the area where the missing item is expected, e.g. the title block field). Otherwise return [].
-   - "fix": when status is "FAIL", one short imperative line telling the drafter how to fix it (e.g. "Add a north arrow next to the floor plan title."). Otherwise "".
+   - "fix": when status is "FAIL", one short imperative line in ${outLang} telling the drafter how to fix it (e.g. "Add a north arrow next to the floor plan title."). Otherwise "".
 4b. Image 1 is the full sheet. Image 2, when present, is a full-resolution crop of the bottom-right corner of the same sheet (where Brazilian title blocks sit): use it to read title block fields and small text. All boxes refer to image 1.
 5. Be practical and honest about Brazilian engineering drawing conventions (ABNT NBR 6492 / NBR 16861 / NBR 10068): title blocks (carimbo) in Brazil usually sit in the bottom-right corner and require project, sheet title, sheet/prancha number, scale (escala), date, revision (revisão), and responsible engineer (responsável técnico / CREA or CAU).
 6. REVISION CHECK RULE ("revision_consistency"):
    - First read the revision value in the title block (e.g., "R00", "00", "0", "R01", "01", "1", "R02", etc.).
-   - On a first issue (revision "R00", "00", or "0") with no revision table on the sheet, you MUST mark "revision_consistency" as "PASS" with the exact reason "first issue, no revision history needed".
+   - On a first issue (revision "R00", "00", or "0") with no revision table on the sheet, you MUST mark "revision_consistency" as "PASS" with the exact reason "${L('first issue, no revision history needed', 'primeira emissão, sem histórico de revisões')}".
    - If the revision in the title block is later than R00 (e.g., "R01", "01", "1", "R02", "A", "B", etc.) and there is no revision table on the sheet, you MUST mark "revision_consistency" as "FAIL" and set "location" to the title block / revision area (e.g., "bottom-right title block").
    - If a revision table is present, check whether its latest entry matches the revision in the title block ("PASS" if consistent, "FAIL" if inconsistent).
-   - ONLY use "CAN'T TELL" for "revision_consistency" when the revision indicator in the title block itself cannot be read.`;
+   - ONLY use "CAN'T TELL" for "revision_consistency" when the revision indicator in the title block itself cannot be read.
+7. LANGUAGE: write "reason", "location" and "fix" in ${outLang}. Keep "id" and "status" values exactly as specified (English tokens).`;
 
       const userPrompt = `Review this construction drawing sheet against the 9 pre-delivery checks below.
 
@@ -343,7 +348,7 @@ Also extract "detectedSheetNumber" (e.g. "EST-04", "ARQ-02", or "" if unreadable
       const rawText = response.text;
       if (!rawText) {
         res.status(502).json({
-          error: 'The vision model returned an empty response for this sheet.',
+          error: L('The vision model returned an empty response for this sheet.', 'O modelo devolveu uma resposta vazia para esta prancha.'),
         });
         return;
       }
@@ -353,16 +358,20 @@ Also extract "detectedSheetNumber" (e.g. "EST-04", "ARQ-02", or "" if unreadable
         parsed = JSON.parse(stripJsonFences(rawText)) as RawModelResponse;
       } catch {
         res.status(502).json({
-          error:
+          error: L(
             'Could not parse a valid JSON checklist from the model response. Please retry this sheet.',
+            'Não foi possível ler a resposta do modelo. Revise esta prancha de novo.'
+          ),
         });
         return;
       }
 
       if (!parsed || !Array.isArray(parsed.checks)) {
         res.status(502).json({
-          error:
+          error: L(
             'The model response was missing the structured checklist array. Please retry this sheet.',
+            'A resposta do modelo veio sem a lista de verificações. Revise esta prancha de novo.'
+          ),
         });
         return;
       }
@@ -382,7 +391,7 @@ Also extract "detectedSheetNumber" (e.g. "EST-04", "ARQ-02", or "" if unreadable
             shortTitle: spec.shortTitle,
             description: spec.description,
             status: "CAN'T TELL" as const,
-            reason: 'Check was not returned clearly enough to judge.',
+            reason: L('Check was not returned clearly enough to judge.', 'O modelo não devolveu este item com clareza.'),
             location: null,
             box: null,
             fix: null,
@@ -393,8 +402,8 @@ Also extract "detectedSheetNumber" (e.g. "EST-04", "ARQ-02", or "" if unreadable
           typeof match.reason === 'string' && match.reason.trim()
             ? match.reason.trim()
             : status === "CAN'T TELL"
-              ? 'Not clearly legible in this image.'
-              : 'Observed on drawing sheet.';
+              ? L('Not clearly legible in this image.', 'Não está legível nesta imagem.')
+              : L('Observed on drawing sheet.', 'Observado na prancha.');
         const rawLocation =
           typeof match.location === 'string' ? match.location.trim() : '';
 
@@ -406,7 +415,7 @@ Also extract "detectedSheetNumber" (e.g. "EST-04", "ARQ-02", or "" if unreadable
           reason,
           location:
             status === 'FAIL'
-              ? rawLocation || 'Location not pinpointed'
+              ? rawLocation || L('Location not pinpointed', 'Local não identificado')
               : null,
           box: status === 'FAIL' ? normalizeBox(match.box) : null,
           fix:
@@ -434,6 +443,7 @@ Also extract "detectedSheetNumber" (e.g. "EST-04", "ARQ-02", or "" if unreadable
         elapsedMs: Date.now() - startedAt,
       });
     } catch (err: unknown) {
+      const ptErr = req.body?.lang === 'pt-BR';
       const message = err instanceof Error ? err.message : 'Unexpected server error.';
       console.error('Error in /api/review-sheet:', message);
 
@@ -443,22 +453,24 @@ Also extract "detectedSheetNumber" (e.g. "EST-04", "ARQ-02", or "" if unreadable
         message.includes('403')
       ) {
         res.status(403).json({
-          error:
-            'Gemini API key is missing or invalid. Please check your key in Settings > Secrets.',
+          error: ptErr
+            ? 'Chave da API do Gemini ausente ou inválida. Confira em Settings > Secrets.'
+            : 'Gemini API key is missing or invalid. Please check your key in Settings > Secrets.',
         });
         return;
       }
 
       if (message.includes('RESOURCE_EXHAUSTED') || message.includes('429')) {
         res.status(429).json({
-          error:
-            'Gemini API rate limit reached. Please wait a moment and retry this sheet.',
+          error: ptErr
+            ? 'Limite de uso do Gemini atingido. Aguarde um pouco e revise esta prancha de novo.'
+            : 'Gemini API rate limit reached. Please wait a moment and retry this sheet.',
         });
         return;
       }
 
       res.status(500).json({
-        error: message || 'Failed to analyze this sheet.',
+        error: message || (ptErr ? 'Falha ao analisar esta prancha.' : 'Failed to analyze this sheet.'),
       });
     }
   });

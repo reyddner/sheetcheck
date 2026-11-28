@@ -1,5 +1,6 @@
 import { RefObject, useState } from 'react';
 import { AlertTriangle, FileUp, Loader2, MapPin, ScanLine, Sparkles, X } from 'lucide-react';
+import { useI18n } from '../i18n';
 import { Discipline, ReviewContext, SheetSize } from '../types/review';
 
 const DISCIPLINES: Discipline[] = ['Architecture', 'Structural', 'Electrical', 'Plumbing', 'HVAC', 'Other'];
@@ -35,6 +36,7 @@ export function UploadPanel(props: UploadPanelProps) {
     benchHeadline,
   } = props;
   const [dragging, setDragging] = useState(false);
+  const { t } = useI18n();
 
   const input = (
     <input
@@ -61,7 +63,7 @@ export function UploadPanel(props: UploadPanelProps) {
         <div className="no-print mt-4 flex items-start gap-2 rounded-lg border border-[#E7B7AC] bg-[#FBEDEA] px-4 py-3 text-sm text-[#8A2B1A]">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <span className="flex-1">{uploadError}</span>
-          <button onClick={onDismissUploadError} aria-label="Dismiss">
+          <button onClick={onDismissUploadError} aria-label={t.dismiss}>
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -87,15 +89,13 @@ export function UploadPanel(props: UploadPanelProps) {
       <div className="grid items-center gap-10 py-6 lg:grid-cols-[1.05fr_1fr] lg:py-10">
         <div>
           <div className="inline-flex items-center gap-2 rounded-full border border-[#D9CDB2] bg-white/60 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[#7A5820]">
-            <ScanLine className="h-3.5 w-3.5" /> AI pre-delivery QC
+            <ScanLine className="h-3.5 w-3.5" /> {t.kicker}
           </div>
           <h1 className="mt-5 text-4xl font-bold leading-[1.05] tracking-tight text-[#1E2023] sm:text-[56px]">
-            Catch drawing errors <span className="text-[#7A5820]">before your client does.</span>
+            {t.heroA}<span className="text-[#7A5820]">{t.heroB}</span>
           </h1>
           <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-[#4A4D52]">
-            Drop your construction sheets. SheetCheck runs the nine checks a senior engineer does before issuing a set
-            (title block, collisions, scale and north, dimensions, legibility, legend, revisions, NBR 6492) and pins
-            every problem on the sheet, with the fix.
+            {t.heroP}
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3">
@@ -103,7 +103,7 @@ export function UploadPanel(props: UploadPanelProps) {
               onClick={() => fileInputRef.current?.click()}
               className="inline-flex items-center gap-2 rounded-xl bg-[#1E2023] px-5 py-3 text-[15px] font-semibold text-white shadow-lg shadow-black/10 transition hover:bg-[#33363B]"
             >
-              <FileUp className="h-4.5 w-4.5" /> Upload sheets
+              <FileUp className="h-4.5 w-4.5" /> {t.uploadSheets}
             </button>
             <button
               onClick={onLoadSample}
@@ -111,11 +111,11 @@ export function UploadPanel(props: UploadPanelProps) {
               className="inline-flex items-center gap-2 rounded-xl border border-[#CDBF9F] bg-white/70 px-5 py-3 text-[15px] font-semibold text-[#5C4416] transition hover:bg-white disabled:opacity-60"
             >
               {sampleBusy ? <Loader2 className="h-4.5 w-4.5 animate-spin" /> : <Sparkles className="h-4.5 w-4.5" />}
-              Try a sample sheet
+              {t.trySampleSheet}
             </button>
           </div>
           <p className="mt-3 text-xs text-[#767980]">
-            No drawing at hand? The sample is a real A3 sheet with planted errors. PDF (multi-page), PNG or JPG.
+            {t.sampleHint}
           </p>
 
           {benchHeadline && (
@@ -148,35 +148,37 @@ export function UploadPanel(props: UploadPanelProps) {
       >
         <div className="grid gap-4 md:grid-cols-[1fr_1fr_1fr_auto] md:items-end">
           <label className="text-xs font-medium text-[#4A4D52]">
-            Project <span className="text-[#9A9DA3]">(optional)</span>
+            {t.project} <span className="text-[#9A9DA3]">{t.optional}</span>
             <input
               className={`${field} mt-1.5`}
-              placeholder="e.g. Steel warehouse 20 × 40 m"
+              placeholder={t.projectPlaceholder}
               value={context.projectName}
               onChange={(e) => onChangeContext({ ...context, projectName: e.target.value })}
             />
           </label>
           <label className="text-xs font-medium text-[#4A4D52]">
-            Discipline <span className="text-[#9A9DA3]">(optional)</span>
+            {t.discipline} <span className="text-[#9A9DA3]">{t.optional}</span>
             <select
               className={`${field} mt-1.5`}
               value={context.discipline}
               onChange={(e) => onChangeContext({ ...context, discipline: e.target.value as Discipline | '' })}
             >
-              <option value="">Detect from sheet</option>
+              <option value="">{t.detectFromSheet}</option>
               {DISCIPLINES.map((d) => (
-                <option key={d}>{d}</option>
+                <option key={d} value={d}>
+                  {t.disciplines[d]}
+                </option>
               ))}
             </select>
           </label>
           <label className="text-xs font-medium text-[#4A4D52]">
-            Plot size <span className="text-[#9A9DA3]">(sets the text-height rule)</span>
+            {t.plotSize} <span className="text-[#9A9DA3]">{t.plotSizeHint}</span>
             <select
               className={`${field} mt-1.5`}
               value={context.sheetSize}
               onChange={(e) => onChangeContext({ ...context, sheetSize: e.target.value as SheetSize | '' })}
             >
-              <option value="">Unknown</option>
+              <option value="">{t.unknown}</option>
               {SHEET_SIZES.map((s) => (
                 <option key={s}>{s}</option>
               ))}
@@ -186,7 +188,7 @@ export function UploadPanel(props: UploadPanelProps) {
             onClick={() => fileInputRef.current?.click()}
             className="inline-flex h-[42px] items-center justify-center gap-2 rounded-lg border border-dashed border-[#B9A57C] px-5 text-sm font-semibold text-[#5C4416] transition hover:bg-[#F3EBDA]"
           >
-            <FileUp className="h-4 w-4" /> Choose files or drop here
+            <FileUp className="h-4 w-4" /> {t.chooseFiles}
           </button>
         </div>
         {banners}
@@ -197,6 +199,7 @@ export function UploadPanel(props: UploadPanelProps) {
 
 /** Decorative drawing sheet with a scan line and pinned findings. Pure SVG + CSS, no assets. */
 function SheetMock() {
+  const { t } = useI18n();
   return (
     <div className="relative mx-auto w-full max-w-[560px]">
       <div className="absolute -inset-4 rounded-[28px] bg-[radial-gradient(ellipse_at_top_right,#E8D9B8_0%,transparent_60%)]" />
@@ -239,15 +242,11 @@ function SheetMock() {
         </div>
       </div>
       <div className="relative mt-3 grid grid-cols-3 gap-2 text-[11px]">
-        {[
-          ['1', 'Text collision', 'Move label clear of wall'],
-          ['2', 'Revision R02, no table', 'Add revision table'],
-          ['3', 'No north arrow', 'Add north arrow'],
-        ].map(([n, t, f]) => (
+        {t.mockFindings.map(([title, f], i) => [String(i + 1), title, f]).map(([n, title, f]) => (
           <div key={n} className="rounded-lg border border-[#E2DACB] bg-white/80 p-2">
             <div className="flex items-center gap-1.5 font-semibold text-[#1E2023]">
               <span className="grid h-4 w-4 place-items-center rounded-full bg-[#C2412D] text-[9px] text-white">{n}</span>
-              {t}
+              {title}
             </div>
             <div className="mt-0.5 flex items-center gap-1 text-[#6B6E74]">
               <MapPin className="h-3 w-3" /> {f}

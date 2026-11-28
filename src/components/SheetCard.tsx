@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AlertTriangle, CheckCircle2, ChevronDown, CircleHelp, Crosshair, Loader2, RotateCcw, Wrench, XCircle } from 'lucide-react';
+import { useI18n } from '../i18n';
 import { CheckItem, SheetEntry } from '../types/review';
 import { computeSheetStats } from '../utils/reportFormatter';
 import { ScoreRing } from './SummaryBar';
@@ -17,15 +18,14 @@ export const failKey = (sheetId: string, checkId: string) => `${sheetId}:${check
 /** Right-hand panel: verdict for one sheet + its nine checks, failures first and numbered like the markers. */
 export function ChecklistPanel({ sheet, activeKey, onHover, onLocate, onRetry }: ChecklistPanelProps) {
   const [showPass, setShowPass] = useState(false);
+  const { t } = useI18n();
 
   if (sheet.status === 'queued' || sheet.status === 'analyzing') {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-3 p-8 text-center text-sm text-[#6B6E74]">
         <Loader2 className="h-6 w-6 animate-spin text-[#A8792E]" />
-        <div className="font-semibold text-[#1E2023]">{sheet.status === 'queued' ? 'Waiting in queue' : 'Reviewing sheet'}</div>
-        <p className="max-w-[260px]">
-          Reading the title block at full resolution and checking nine pre-delivery rules. Usually 20–60 s per sheet.
-        </p>
+        <div className="font-semibold text-[#1E2023]">{sheet.status === 'queued' ? t.waitingQueue : t.reviewingTitle}</div>
+        <p className="max-w-[260px]">{t.waitingP}</p>
       </div>
     );
   }
@@ -34,13 +34,13 @@ export function ChecklistPanel({ sheet, activeKey, onHover, onLocate, onRetry }:
     return (
       <div className="flex h-full flex-col items-center justify-center gap-3 p-8 text-center text-sm">
         <AlertTriangle className="h-6 w-6 text-[#C2412D]" />
-        <div className="font-semibold">This sheet could not be reviewed</div>
+        <div className="font-semibold">{t.couldNotReview}</div>
         <p className="max-w-[280px] text-[#6B6E74]">{sheet.errorMessage}</p>
         <button
           onClick={() => onRetry(sheet.id)}
           className="mt-1 inline-flex items-center gap-1.5 rounded-lg bg-[#1E2023] px-3 py-2 text-sm font-semibold text-white"
         >
-          <RotateCcw className="h-4 w-4" /> Try again
+          <RotateCcw className="h-4 w-4" /> {t.tryAgain}
         </button>
       </div>
     );
@@ -59,7 +59,7 @@ export function ChecklistPanel({ sheet, activeKey, onHover, onLocate, onRetry }:
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <span className="rounded bg-[#1E2023] px-1.5 py-0.5 font-mono text-[11px] text-white">
-              {sheet.review.detectedSheetNumber ?? 'No sheet #'}
+              {sheet.review.detectedSheetNumber ?? t.noSheetNum}
             </span>
             {sheet.review.elapsedMs != null && (
               <span className="font-mono text-[10.5px] text-[#9A9DA3]">{(sheet.review.elapsedMs / 1000).toFixed(0)} s</span>
@@ -69,12 +69,12 @@ export function ChecklistPanel({ sheet, activeKey, onHover, onLocate, onRetry }:
             {sheet.review.detectedSheetTitle ?? sheet.sheetLabel}
           </div>
           <div className="mt-0.5 text-xs text-[#6B6E74]">
-            {stats.failCount} to fix · {stats.cantTellCount} to check by eye · {stats.passCount} passed
+            {t.statsLine(stats.failCount, stats.cantTellCount, stats.passCount)}
           </div>
         </div>
         <button
           onClick={() => onRetry(sheet.id)}
-          title="Run the review again"
+          title={t.runAgain}
           className="rounded-lg p-2 text-[#6B6E74] transition hover:bg-[#EFE8DA] hover:text-[#1E2023]"
         >
           <RotateCcw className="h-4 w-4" />
@@ -84,7 +84,7 @@ export function ChecklistPanel({ sheet, activeKey, onHover, onLocate, onRetry }:
       <div className="flex-1 space-y-2 overflow-y-auto p-3">
         {fails.length === 0 && (
           <div className="flex items-center gap-2 rounded-lg bg-[#EAF3EC] p-3 text-sm font-medium text-[#21583B]">
-            <CheckCircle2 className="h-4 w-4" /> No blocking issues on this sheet.
+            <CheckCircle2 className="h-4 w-4" /> {t.noBlocking}
           </div>
         )}
         {fails.map((c, i) => {
@@ -107,11 +107,11 @@ export function ChecklistPanel({ sheet, activeKey, onHover, onLocate, onRetry }:
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[13.5px] font-semibold text-[#1E2023]">{c.shortTitle}</span>
+                    <span className="text-[13.5px] font-semibold text-[#1E2023]">{t.checks[c.id]}</span>
                     {c.box ? (
                       <Crosshair className="h-3.5 w-3.5 shrink-0 text-[#D9442B]" />
                     ) : (
-                      <span className="shrink-0 font-mono text-[10px] text-[#9A9DA3]">not placed</span>
+                      <span className="shrink-0 font-mono text-[10px] text-[#9A9DA3]">{t.notPlaced}</span>
                     )}
                   </div>
                   <p className="mt-1 text-[13px] leading-snug text-[#4A4D52]">{c.reason}</p>
@@ -137,7 +137,7 @@ export function ChecklistPanel({ sheet, activeKey, onHover, onLocate, onRetry }:
               onClick={() => setShowPass((v) => !v)}
               className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-xs font-semibold text-[#2F7D55] hover:bg-[#EEF5F0]"
             >
-              <CheckCircle2 className="h-4 w-4" /> {passes.length} checks passed
+              <CheckCircle2 className="h-4 w-4" /> {t.nPassed(passes.length)}
               <ChevronDown className={`ml-auto h-4 w-4 transition ${showPass ? 'rotate-180' : ''}`} />
             </button>
             {showPass && (
@@ -155,6 +155,7 @@ export function ChecklistPanel({ sheet, activeKey, onHover, onLocate, onRetry }:
 }
 
 function Row({ c }: { c: CheckItem }) {
+  const { t } = useI18n();
   const pass = c.status === 'PASS';
   const fail = c.status === 'FAIL';
   const Icon = pass ? CheckCircle2 : fail ? XCircle : CircleHelp;
@@ -163,8 +164,8 @@ function Row({ c }: { c: CheckItem }) {
       <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${pass ? 'text-[#2F7D55]' : 'text-[#B7791F]'}`} />
       <div className="min-w-0">
         <div className="text-[13px] font-semibold text-[#1E2023]">
-          {c.shortTitle}
-          {!pass && <span className="ml-2 font-mono text-[10px] font-medium text-[#B7791F]">CHECK BY EYE</span>}
+          {t.checks[c.id]}
+          {!pass && <span className="ml-2 font-mono text-[10px] font-medium text-[#B7791F]">{t.statusUnsure}</span>}
         </div>
         <p className="mt-0.5 text-[12.5px] leading-snug text-[#6B6E74]">{c.reason}</p>
       </div>

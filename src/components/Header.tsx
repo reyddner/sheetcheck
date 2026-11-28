@@ -1,4 +1,5 @@
 import { Check, Copy, FileDown, Plus, Sparkles } from 'lucide-react';
+import { Lang, useI18n } from '../i18n';
 
 interface HeaderProps {
   hasReviewedSheets: boolean;
@@ -33,6 +34,7 @@ export function Header({
   onLoadSample,
   sampleBusy,
 }: HeaderProps) {
+  const { t, lang, setLang } = useI18n();
   return (
     <header className="no-print sticky top-0 z-40 border-b border-[#E2DACB] bg-[#F4F0E8]/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-6 px-4 sm:px-6 lg:px-8">
@@ -41,18 +43,19 @@ export function Header({
           <div className="leading-tight">
             <div className="font-display text-[17px] font-bold tracking-tight">SheetCheck</div>
             <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8A7A5C]">
-              Drawing QC · NBR 6492
+              {t.tagline}
             </div>
           </div>
         </a>
 
         <nav className="ml-6 hidden items-center gap-6 text-sm text-[#4A4D52] md:flex">
-          <a href="#review" className="hover:text-[#1E2023]">Review</a>
-          <a href="#accuracy" className="hover:text-[#1E2023]">Accuracy</a>
-          <a href="#how" className="hover:text-[#1E2023]">How it works</a>
+          <a href="#review" className="hover:text-[#1E2023]">{t.navReview}</a>
+          <a href="#accuracy" className="hover:text-[#1E2023]">{t.navAccuracy}</a>
+          <a href="#how" className="hover:text-[#1E2023]">{t.navHow}</a>
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
+          <LangSwitch lang={lang} onChange={setLang} />
           {!hasSheets && (
             <button
               onClick={onLoadSample}
@@ -60,7 +63,7 @@ export function Header({
               className="hidden items-center gap-1.5 rounded-lg border border-[#CDBF9F] px-3 py-2 text-sm font-medium text-[#5C4416] transition hover:bg-[#EFE6D2] disabled:opacity-60 sm:inline-flex"
             >
               <Sparkles className="h-4 w-4" />
-              {sampleBusy ? 'Loading…' : 'Try a sample'}
+              {sampleBusy ? t.loading : t.trySample}
             </button>
           )}
           {hasSheets && (
@@ -68,7 +71,7 @@ export function Header({
               onClick={onTriggerUpload}
               className="inline-flex items-center gap-1.5 rounded-lg border border-[#CDBF9F] px-3 py-2 text-sm font-medium text-[#5C4416] transition hover:bg-[#EFE6D2]"
             >
-              <Plus className="h-4 w-4" /> Add sheets
+              <Plus className="h-4 w-4" /> {t.addSheets}
             </button>
           )}
           {hasReviewedSheets && (
@@ -77,19 +80,40 @@ export function Header({
                 onClick={onPrintReport}
                 className="hidden items-center gap-1.5 rounded-lg border border-[#CDBF9F] px-3 py-2 text-sm font-medium text-[#5C4416] transition hover:bg-[#EFE6D2] sm:inline-flex"
               >
-                <FileDown className="h-4 w-4" /> PDF report
+                <FileDown className="h-4 w-4" /> {t.pdfReport}
               </button>
               <button
                 onClick={onCopyReport}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-[#7A5820] px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#654819]"
               >
                 {copiedReport ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-                {copiedReport ? 'Copied' : 'Copy punch list'}
+                {copiedReport ? t.copied : t.copyPunch}
               </button>
             </>
           )}
         </div>
       </div>
     </header>
+  );
+}
+
+function LangSwitch({ lang, onChange }: { lang: Lang; onChange: (l: Lang) => void }) {
+  const opts: [Lang, string][] = [
+    ['en', 'EN'],
+    ['pt-BR', 'PT-BR'],
+  ];
+  return (
+    <div role="group" aria-label="Language / Idioma" className="flex rounded-lg border border-[#CDBF9F] p-0.5 font-mono text-[11px] font-semibold">
+      {opts.map(([l, label]) => (
+        <button
+          key={l}
+          onClick={() => onChange(l)}
+          aria-pressed={lang === l}
+          className={`rounded-md px-2 py-1 transition ${lang === l ? 'bg-[#1E2023] text-white' : 'text-[#5C4416] hover:bg-[#EFE6D2]'}`}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
   );
 }

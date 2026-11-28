@@ -98,7 +98,8 @@ export async function processImageFile(file: File): Promise<RenderedSheetImage> 
 
 export async function renderPdfToSheetImages(
   file: File,
-  onProgress?: (currentPage: number, totalPages: number) => void
+  onProgress?: (currentPage: number, totalPages: number) => void,
+  pageWord = 'Page'
 ): Promise<RenderedSheetImage[]> {
   const arrayBuffer = await file.arrayBuffer();
   const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
@@ -140,7 +141,7 @@ export async function renderPdfToSheetImages(
     const baseName = file.name.replace(/\.pdf$/i, '');
 
     results.push({
-      sheetLabel: totalPages > 1 ? `${baseName} — Page ${pageNum}` : baseName,
+      sheetLabel: totalPages > 1 ? `${baseName} — ${pageWord} ${pageNum}` : baseName,
       pageNumber: pageNum,
       totalPages,
       imageDataUrl,

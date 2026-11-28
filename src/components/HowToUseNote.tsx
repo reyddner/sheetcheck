@@ -1,5 +1,6 @@
 import { Crosshair, FileStack, FlaskConical, ScanSearch } from 'lucide-react';
-import { CHECK_DEFINITIONS, CheckId } from '../types/review';
+import { Dict, useI18n } from '../i18n';
+import { CheckId } from '../types/review';
 
 /**
  * Results of the SheetCheck Bench: real A3 sheets from a deterministic drawing engine, each re-rendered with
@@ -24,30 +25,28 @@ export interface BenchData {
 }
 export const BENCH: BenchData | null = null;
 
-export function benchHeadline(): string | null {
+export function benchHeadline(t: Dict): string | null {
   if (!BENCH) return null;
-  return `Benchmarked: caught ${BENCH.caught} of ${BENCH.cases} planted drawing errors`;
+  return t.benchHeadline(BENCH.caught, BENCH.cases);
 }
 
 export function AccuracySection() {
+  const { t } = useI18n();
   return (
     <section id="accuracy" className="no-print scroll-mt-20">
       <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#7A5820]">
-            <FlaskConical className="h-3.5 w-3.5" /> Accuracy, measured
+            <FlaskConical className="h-3.5 w-3.5" /> {t.accKicker}
           </div>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight">Tested against errors we planted ourselves.</h2>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight">{t.accTitle}</h2>
           <p className="mt-4 text-[15px] leading-relaxed text-[#4A4D52]">
-            An AI reviewer is only useful if you know how often it misses. We took real A3 sheets produced by a
-            deterministic drawing engine (architecture, structure, electrical, plumbing) and re-rendered each one with
-            exactly one defect: north arrow deleted, revision bumped with no revision table, scale removed, dimensions
-            removed, a label dropped on top of other text, a note pushed over the title block, and more. The right
-            answer is known before SheetCheck sees the sheet.
+            {t.accP1}
           </p>
           <p className="mt-3 text-[13px] leading-relaxed text-[#6B6E74]">
-            When the model cannot read something it answers <b>CHECK BY EYE</b> instead of guessing PASS. Treat the result
-            as a second reviewer, not a signature: the engineer of record still signs the set.
+            {t.accP2[0]}
+            <b>{t.statusUnsure}</b>
+            {t.accP2[1]}
           </p>
         </div>
 
@@ -55,22 +54,22 @@ export function AccuracySection() {
           {BENCH ? (
             <>
               <div className="grid grid-cols-3 gap-3">
-                <Big label="Planted errors caught" value={`${BENCH.caught}/${BENCH.cases}`} />
-                <Big label="Caught and pinned on the sheet" value={`${BENCH.located}/${BENCH.caught}`} />
-                <Big label="Sheets × disciplines" value={`${BENCH.sheets}`} />
+                <Big label={t.bigCaught} value={`${BENCH.caught}/${BENCH.cases}`} />
+                <Big label={t.bigPinned} value={`${BENCH.located}/${BENCH.caught}`} />
+                <Big label={t.bigSheets} value={`${BENCH.sheets}`} />
               </div>
               <table className="mt-5 w-full text-left text-[13px]">
                 <thead className="font-mono text-[10.5px] uppercase tracking-wider text-[#9A9DA3]">
                   <tr>
-                    <th className="py-1.5 font-medium">Check</th>
-                    <th className="py-1.5 text-right font-medium">Caught</th>
-                    <th className="py-1.5 text-right font-medium">False alarms on clean sheets</th>
+                    <th className="py-1.5 font-medium">{t.thCheck}</th>
+                    <th className="py-1.5 text-right font-medium">{t.thCaught}</th>
+                    <th className="py-1.5 text-right font-medium">{t.thFalse}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {BENCH.rows.map((r) => (
                     <tr key={r.check} className="border-t border-[#EFE9DD]">
-                      <td className="py-2">{CHECK_DEFINITIONS.find((d) => d.id === r.check)?.shortTitle}</td>
+                      <td className="py-2">{t.checks[r.check]}</td>
                       <td className="py-2 text-right font-mono">
                         <Bar part={r.caught} whole={r.planted} />
                       </td>
@@ -82,11 +81,11 @@ export function AccuracySection() {
                 </tbody>
               </table>
               <p className="mt-3 text-[11.5px] text-[#9A9DA3]">
-                Run {BENCH.runDate}. {BENCH.note}
+                {t.runOn(BENCH.runDate)} {BENCH.note}
               </p>
             </>
           ) : (
-            <p className="text-sm text-[#6B6E74]">Benchmark results will appear here after the first run.</p>
+            <p className="text-sm text-[#6B6E74]">{t.benchEmpty}</p>
           )}
         </div>
       </div>
@@ -119,23 +118,9 @@ function Bar({ part, whole }: { part: number; whole: number }) {
 }
 
 export function HowItWorks() {
-  const steps = [
-    {
-      Icon: FileStack,
-      t: 'Drop the set',
-      d: 'Multi-page PDF, PNG or JPG. Each page is rendered at 4,000–6,000 px in your browser, and the title-block corner is cropped at full resolution.',
-    },
-    {
-      Icon: ScanSearch,
-      t: 'Nine senior-engineer checks',
-      d: 'Gemini reads the sheet at ultra-high resolution and answers PASS, FAIL or CHECK BY EYE for each check. It is told never to guess a PASS.',
-    },
-    {
-      Icon: Crosshair,
-      t: 'Every problem pinned',
-      d: 'Each failure comes with a box on the sheet, the reason and a one-line fix. Copy the punch list or save a PDF report for the drafter.',
-    },
-  ];
+  const { t } = useI18n();
+  const icons = [FileStack, ScanSearch, Crosshair];
+  const steps = t.steps.map((s, i) => ({ ...s, Icon: icons[i] }));
   return (
     <section id="how" className="no-print scroll-mt-20">
       <div className="grid gap-4 md:grid-cols-3">

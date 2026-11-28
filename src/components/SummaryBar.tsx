@@ -1,4 +1,5 @@
 import { AlertTriangle, CheckCircle2, Loader2, Play, ShieldCheck, Trash2, X } from 'lucide-react';
+import { useI18n } from '../i18n';
 import { SheetEntry } from '../types/review';
 import { computeReadiness, computeSheetStats } from '../utils/reportFormatter';
 
@@ -40,7 +41,8 @@ interface ReadinessBarProps {
 
 /** The one answer a lead engineer wants: can this set go out today? */
 export function ReadinessBar({ sheets, isRunningBatch, onRunReview, onClearAll }: ReadinessBarProps) {
-  const r = computeReadiness(sheets);
+  const { t } = useI18n();
+  const r = computeReadiness(sheets, t);
   const tone = {
     blocked: { bg: 'bg-[#2A1A17]', ring: 'ring-[#D9442B]/40', dot: 'bg-[#FF5A3C]', Icon: AlertTriangle },
     manual: { bg: 'bg-[#2A2417]', ring: 'ring-[#B7791F]/40', dot: 'bg-[#E6A23C]', Icon: AlertTriangle },
@@ -56,29 +58,29 @@ export function ReadinessBar({ sheets, isRunningBatch, onRunReview, onClearAll }
         <tone.Icon className={`h-6 w-6 ${r.state === 'running' ? 'animate-spin' : ''}`} />
         <div>
           <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">
-            <span className={`h-2 w-2 rounded-full ${tone.dot}`} /> Issue status
+            <span className={`h-2 w-2 rounded-full ${tone.dot}`} /> {t.issueStatus}
           </div>
           <div className="font-display text-xl font-bold tracking-tight">{r.headline}</div>
         </div>
       </div>
-      <Stat label="Sheets" value={`${r.done}/${sheets.length}`} />
-      <Stat label="To fix" value={r.fails} hot={r.fails > 0} />
-      <Stat label="Check by eye" value={r.unsure} />
-      <Stat label="Pass score" value={r.score == null ? '–' : `${r.score}%`} />
+      <Stat label={t.sheets} value={`${r.done}/${sheets.length}`} />
+      <Stat label={t.toFix} value={r.fails} hot={r.fails > 0} />
+      <Stat label={t.checkByEye} value={r.unsure} />
+      <Stat label={t.passScore} value={r.score == null ? '–' : `${r.score}%`} />
       <div className="ml-auto flex items-center gap-2">
         {queued > 0 && !isRunningBatch && (
           <button
             onClick={onRunReview}
             className="inline-flex items-center gap-1.5 rounded-lg bg-[#A8792E] px-3.5 py-2 text-sm font-semibold text-white hover:bg-[#946A27]"
           >
-            <Play className="h-4 w-4" /> Review {queued} sheet{queued > 1 ? 's' : ''}
+            <Play className="h-4 w-4" /> {t.reviewN(queued)}
           </button>
         )}
         <button
           onClick={onClearAll}
           className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm text-white/70 hover:bg-white/10 hover:text-white"
         >
-          <X className="h-4 w-4" /> New review
+          <X className="h-4 w-4" /> {t.newReview}
         </button>
       </div>
     </div>
@@ -102,6 +104,7 @@ interface SheetRailProps {
 }
 
 export function SheetRail({ sheets, selectedId, onSelect, onRemove }: SheetRailProps) {
+  const { t } = useI18n();
   return (
     <div className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-x-visible lg:overflow-y-auto lg:pb-0">
       {sheets.map((s) => {
@@ -127,22 +130,22 @@ export function SheetRail({ sheets, selectedId, onSelect, onRemove }: SheetRailP
                 {s.review?.detectedSheetNumber ?? s.sheetLabel}
               </div>
               <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[#6B6E74]">
-                {s.status === 'queued' && 'Queued'}
+                {s.status === 'queued' && t.queued}
                 {s.status === 'analyzing' && (
                   <>
-                    <Loader2 className="h-3 w-3 animate-spin" /> Reviewing
+                    <Loader2 className="h-3 w-3 animate-spin" /> {t.reviewing}
                   </>
                 )}
-                {s.status === 'error' && <span className="text-[#C2412D]">Error, retry</span>}
+                {s.status === 'error' && <span className="text-[#C2412D]">{t.errorRetry}</span>}
                 {stats &&
                   (stats.failCount > 0 ? (
-                    <span className="font-semibold text-[#D9442B]">{stats.failCount} to fix</span>
+                    <span className="font-semibold text-[#D9442B]">{t.nToFix(stats.failCount)}</span>
                   ) : (
                     <span className="inline-flex items-center gap-1 text-[#2F7D55]">
-                      <CheckCircle2 className="h-3 w-3" /> clean
+                      <CheckCircle2 className="h-3 w-3" /> {t.clean}
                     </span>
                   ))}
-                {stats && stats.cantTellCount > 0 && <span>· {stats.cantTellCount} by eye</span>}
+                {stats && stats.cantTellCount > 0 && <span>· {t.nByEye(stats.cantTellCount)}</span>}
               </div>
             </div>
             {stats && <ScoreRing value={stats.scorePercent} size={34} />}
@@ -151,7 +154,7 @@ export function SheetRail({ sheets, selectedId, onSelect, onRemove }: SheetRailP
                 e.stopPropagation();
                 onRemove(s.id);
               }}
-              aria-label="Remove sheet"
+              aria-label={t.removeSheet}
               className="absolute -right-1.5 -top-1.5 hidden rounded-full bg-white p-1 text-[#9A9DA3] shadow ring-1 ring-[#E2DACB] hover:text-[#C2412D] group-hover:block"
             >
               <Trash2 className="h-3 w-3" />
